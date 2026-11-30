@@ -1,87 +1,85 @@
 ## Recent activity (last 12 months)
 
-*Auto-generated weekly from commit history · updated 2026-11-23*
+*Auto-generated weekly from commit history · updated 2026-11-30*
 
-I've been deeply involved in building and refining a SaaS crypto algo trading platform called Summit, which incorporates AI and neural network components. The work spans the full stack: wallet-group management, LLM-based judge systems for quorum and sentiment analysis, copy trading infrastructure, and a calm-liquidity rebalancing signal. I also maintain a feature-rich USB HID firmware project (j-uni-hid) for ESP32-S3, covering mouse, keyboard, and touch emulation across multiple firmware variants, and developed a Windows kernel-mode input filter driver (input-driver) for capture and injection.
+Over the past year I've been deeply focused on two major projects: Summit, a SaaS crypto algo trading platform with AI/neural network components, and j-uni-hid, a feature-rich mouse and keyboard emulation firmware for ESP32-S3. On Summit, I built out wallet-group proposal execution, an LLM-based judge system (System One / Jev) for quorum and sentiment analysis, calm-liquidity rebalancing signals, and a copy-trading follow system with trailing stops and honest cost accounting. I also reworked the scanner performance, fixed auth session persistence, and added admin backtesting configurator features. For j-uni-hid, I iterated through firmware versions v10 through v13, adding dual-core support, USB HID digitizer touch, BLE touch+mouse, self-reporting, safe serial print, throttled performance modes, and an 8x8 matrix variant.
 
-Alongside the primary projects, I've been working on an agentic worker framework (agent-harness) in Rust, adding chat windows, peer-to-peer node networking, speech cascades, and Android VPN integration. The crypto-model-research project involved systematic experimentation with price prediction models, including conformal prediction, drift monitoring, and a unified protocol for model ranking. I also built a computer vision pipeline for online poker (poker-cv), achieving high hand and card detection accuracy through iterative refinement.
+Alongside these, I maintained several secondary projects. On agent-harness (Rust), I built a peer-to-peer agentic worker with chat windows, speech cascades, node admission via journal, and Android VPN binding. The crypto-model-research project involved a systematic audit and refit of 11 distinct price prediction models, unifying the evaluation protocol, discarding underperforming features, and building drift monitoring and reconciliation tooling. I also worked on sunflower (Go), a browser-in-a-browser system, adding font packs, human-like input simulation, tenant fencing, and deployment infrastructure.
 
-On the tooling side, I extended the Windows file-tagging utility intag2 with Matroska/WebM tag writing, DPI-aware UI scaling, and MS Store CI/CD. The sunflower project is a browser-in-a-browser system with container orchestration, font management, and anti-fingerprinting measures. I also worked on an Android TTS engine (j-tts-android) with multiple model backends, pitch control, and Russian language support, and an on-device LLM app (ozwil-android) with sub-agent delegation, tool routing, and wake-word processing.
+Other notable work includes j-tts-android, where I integrated multiple TTS engines (Piper, VITS, F5-TTS, GPT-SoVITS) with pitch control, accent dictionaries, and background processing; ozwil-android, an on-device LLM with phone-use capabilities featuring sub-agent delegation, tool routing strategies, and model keep-alive; and intag2, a Windows Explorer file-tagging utility where I added Matroska/WebM tag writing, DPI-aware UI scaling, and MS Store publishing pipeline fixes.
 > **2026 Nov**
 >
-> - **Agentic worker framework** *(agent-harness)* — Built a chat window with model picker, thread management, and terminal integration; added peer-to-peer node networking with signed admission, speech cascades, and Android VPN support.
+> - **Agentic worker chat and networking** *(agent-harness)* — Built a chat window with model picker, thread management, and terminal; added node admission via journal, peer-to-peer networking, speech cascades, and Android VPN binding.
+> - **Summit documentation updates** *(summit)* — Updated product documentation including Business.md, CLAUDE.md, and release token roles.
 
 > **2026 Oct**
 >
-> - **Summit platform development** *(summit)* — Fixed wallet-group scheduled proposal execution and admin wallet notifications; improved auth session persistence and scanner performance by skipping already-evaluated lanes.
-> - **YOLO labeler updates** *(yolo-labeler)* — Added validator features, constraint highlighting, label transparency, and quality-of-life improvements for the on-host labeling tool.
+> - **Wallet-group proposals and auth fixes** *(summit)* — Implemented scheduled wallet-group resize proposals with Jev settlement, fixed auth session persistence, and optimized scanner lane evaluation.
+> - **YOLO labeler updates** *(yolo-labeler)* — Added validator, constraint highlighting, and label transparency features to the on-host YOLO labeler.
 
 > **2026 Sep**
 >
-> - **Summit LLM and copy trading** *(summit)* — Implemented a System One judge seat for quorum and sentiment, provider capabilities for seat placement, and calm-liquidity rebalancing signals; fixed copy trading floor and discovery logic.
-> - **Sunflower browser-in-browser** *(sunflower)* — Added font pack management, anti-fingerprinting measures, human-like movement planning, and container orchestration with tenant delegation and permission prompt handling.
-> - **Intag2 file tagging** *(intag2)* — Added Matroska/WebM tag writing, XMP support for WebP, DPI-aware UI scaling, and context menu support for Ogg and Matroska audio files.
+> - **LLM judge system and copy trading fixes** *(summit)* — Built the System One / Jev LLM judge seat for quorum, sentiment, and wallet-group decisions; fixed copy-trading floor/cap logic, prediction model window slack, and follow kill-switch.
+> - **Sunflower browser-in-browser features** *(sunflower)* — Added font pack mounting, human-like input simulation, tenant fencing, permission prompt handling, and deployment infrastructure for the remote browser system.
+> - **Intag2 tag writing and UI scaling** *(intag2)* — Added Matroska/WebM tag writing, DPI-aware UI scaling, and user zoom level for the Windows Explorer file-tagging utility.
+> - **Crypto model research audit** *(crypto-model-research)* — Conducted a systematic audit of 11 price prediction models, unified evaluation protocol, discarded underperforming features, and built drift monitoring and reconciliation tooling.
 
 > **2026 Aug**
 >
-> - **Crypto model research** *(crypto-model-research)* — Conducted systematic model cataloging with unified protocol ranking, drift monitoring, and refit runbooks; discarded several hypotheses and kept conformal prediction and side-specific cuts.
-> - **Summit rebalancing and follows** *(summit)* — Built calm-liquidity backtest replay, paper-only signal, and account share management; fixed rebalancing floor silencing and wallet-group veto logic.
+> - **Rebalancing and follow system enhancements** *(summit)* — Implemented calm-liquidity basket signals, backtest replay, account share management, and continuous trailing slider for copy trading.
+> - **Crypto model catalog and validation** *(crypto-model-research)* — Rebuilt model catalog with 5 distinct models, added bull holdout column, refuted vol-noise hypothesis, and prepared live-batch deployment gates.
+> - **Sunflower deployment and identity masking** *(sunflower)* — Added browser identity masking, WebGL probe fixes, AppArmor profile support, and operator panel deployment.
+> - **Intag2 settings and Explorer refresh fixes** *(intag2)* — Fixed settings persistence, Explorer refresh, and backdrop fallback for the file-tagging utility.
 
 > **2026 Jul**
 >
-> - **Trading strategies** *(freqtrade_startegies)* — Added pack-relative and BTC-relative reversion strategies with forward-test documentation, and EWO dip-buy variants with DCA averaging and trend regime guards.
+> - **Intag2 Vorbis comments and uninstall fixes** *(intag2)* — Added Vorbis comment writing for Ogg/Opus files, fixed silent metadata write failures, and removed shell extension from uninstall path.
 
 > **2026 Jun**
 >
-> - **CV automation and dotfiles** *(jamminroot)* — Refined the CV generation pipeline with LLM guidance, importance tagging, and project cards; added pulse line charts and heatmap visualization.
-> - **Jolt input automation** *(jolt)* — Built a minimal AutoHotKey alternative with interception support, scenario engine, conditions, rules, and stateless themes.
+> - **CV automation and Jolt scenario engine** *(jamminroot)* — Enhanced CV generation with skills section, role metrics, and importance tagging; added LLM model override and voice enforcement.
+> - **Jolt input automation engine** *(jolt)* — Built a minimal AutoHotKey alternative with interception support, scenario engine, conditions, rules, and sound actions.
 
 > **2026 May**
 >
-> - **USB HID firmware** *(j-uni-hid)* — Developed v13 firmware with fire-and-forget USB HID events and 8x8 matrix variant; fixed dying/disconnect issues.
-> - **Input driver development** *(input-driver)* — Built a working KMDF input filter driver for capture and injection; added push-style event delivery, integration tests, and per-event blocking with library predicates.
-> - **Android TTS engine** *(j-tts-android)* — Added question/exclamation intonation sliders, pitch control, multiple TTS engine scaffolds (F5-TTS, GPT-SoVITS, Fish-Speech), and RuNorm text normalization.
-> - **MEMU3 mouse emulation** *(MEMU3)* — Switched YOLO inference to DirectML, added bow/flick tracking with bezier motion and user-input compensation, and implemented runtime fallback between Interception and USB-HID.
+> - **USB HID firmware v13 release** *(j-uni-hid)* — Released firmware v13 with fire-and-forget USB HID events and 8x8 matrix variant support.
+> - **Input driver library and integration tests** *(input-driver)* — Added push-style event delivery API and comprehensive integration test runner for the Windows input filter driver.
+> - **Android TTS engine integration** *(j-tts-android)* — Integrated multiple TTS engines (Piper, VITS, F5-TTS, GPT-SoVITS) with pitch control, accent dictionaries, and background processing.
+> - **MEMU3 YOLO and aim assist updates** *(MEMU3)* — Switched YOLO inference to DirectML, added bow/flick tracking with user-input compensation, and improved debug overlay.
 
 > **2026 Apr**
 >
-> - **USB HID firmware v13** *(j-uni-hid)* — Drafted new firmware variant v13s8x8 and fixed dying/disconnect issues in the v13 line.
-> - **Papyrix e-ink firmware** *(papyrix)* — Added Map app with tile viewer, Knowledge Base with taxonomy browser, FB2 encoding fixes, and map renderer optimization for Apple Silicon.
-> - **FlClash proxy client** *(FlCLash)* — Added XHTTP transport support via rebased mihomo and fixed CI build for submodule dependencies.
+> - **Firmware v13S8x8 and USB fixes** *(j-uni-hid)* — Drafted new firmware variant v13s8x8 and fixed USB disconnect issues.
+> - **Papyrix map and knowledge base apps** *(papyrix)* — Added Map app with tile viewer and Knowledge Base app with taxonomy browser to the e-ink reader firmware.
+> - **Intag2 desktop.ini and CI fixes** *(intag2)* — Fixed desktop.ini UTF-16 encoding for non-ASCII rendering and corrected changelog generation in release workflow.
 
 > **2026 Mar**
 >
-> - **Ozwil Android LLM app** *(ozwil-android)* — Rewrote sub-agent architecture with session-based delegation, tool routing strategies, and model keep-alive; added setup wizard, KV cache reuse, and background service architecture.
-> - **MEMU3 overlay and modes** *(MEMU3)* — Rewrote overlay to D3D11+D2D+DComp, added status window, linger mode, autofire, and YOLO model integration; restricted aim assist to focused window.
-> - **Papyrix map and knowledge base** *(papyrix)* — Added Map app with landscape UI, scale bar, and physical button mapping; implemented Knowledge Base with section-jump navigation and FB2 encoding support.
+> - **Ozwil Android sub-agent architecture** *(ozwil-android)* — Rewrote sub-agent delegation with session-based architecture, tool routing strategies, and model keep-alive for the on-device LLM.
+> - **MEMU3 overlay and mode persistence** *(MEMU3)* — Rewrote overlay to D3D11+D2D+DComp, added status window, linger mode, autofire, and HID click emulation.
+> - **Blackboard launcher for E-ink** *(blackboard-launcher)* — Built an Android launcher for E-ink readers with note-taking focus, backdrop overhaul, and swipe page navigation.
 
 > **2026 Feb**
 >
-> - **Intag2 CI/CD and MS Store** *(intag2)* — Restructured release pipelines, fixed MS Store publish workflow with PowerShell REST API, and added PDF support to context menu.
-> - **Jaxon code intelligence** *(jaxon)* — Added LSP integration, index freshness detection, DI registration detection, and expanded language support to C++, Go, Rust, and Svelte.
-> - **Dotfiles and Neovim config** *(.dotfiles)* — Set up Neovim config with full IDE, LSP, treesitter, and pre-commit hook for secret detection.
-> - **Telepilot n8n nodes** *(n8n-nodes-telepilot-2)* — Fixed auth race condition, upgraded CI test version, and added album trigger for the Telegram n8n node fork.
+> - **Intag2 MS Store publishing pipeline** *(intag2)* — Restructured CI pipelines for manual triggering, fixed MS Store publish workflow with PowerShell REST API, and added PDF support.
+> - **Jaxon code intelligence engine** *(jaxon)* — Added LSP integration, index freshness detection, and expanded language support (C++, Go, Rust, Svelte) for the graph-powered code analysis tool.
+> - **Neovim dotfiles and n8n node fixes** *(.dotfiles)* — Set up Neovim IDE config with LSP, treesitter, and secret detection pre-commit hook.
+> - **Telepilot n8n node auth fixes** *(n8n-nodes-telepilot-2)* — Fixed auth race condition, upgraded CI test version, and added album trigger to the Telegram n8n node.
 
 > **2026 Jan**
 >
-> - **Poker CV pipeline** *(poker-cv)* — Achieved high hand and card detection accuracy through iterative refinement; added pipeline smoke tests, interpreter integration, and log reconstruction for validation.
-> - **Intag2 metadata support** *(intag2)* — Added support for additional metadata properties and privacy policy for Microsoft Store submission.
-> - **Tasker Android app** *(tasker)* — Improved UX with direct launch, completed status, and touch event visualization on sensor charts.
+> - **Poker CV pipeline refactoring** *(poker-cv)* — Refactored the poker computer vision pipeline with generator-based recovery, interpreter integration, and improved hand/board card detection accuracy.
+> - **Firmware v11 and v10 releases** *(j-uni-hid)* — Released firmware v11 with self-reporting, throttled performance modes, and BLE touch+mouse; v10 with USB touch via mouse fallback.
+> - **Tasker touch visualization** *(tasker)* — Improved UX with direct launch, completed status, and touch event visualization on sensor charts.
 
 > **2025**
 >
-> - **Summit platform foundation** *(summit)* — Continued building the crypto algo trading platform with LLM-based judge systems, copy trading, and wallet-group management.
-> - **USB HID firmware evolution** *(j-uni-hid)* — Developed multiple firmware variants (v9-v13) for ESP32-S3 with BLE, USB touch, mouse emulation, and performance throttling.
-> - **Agentic worker framework** *(agent-harness)* — Built the initial agentic worker framework with chat, tool execution, and peer-to-peer networking.
-> - **Crypto model research** *(crypto-model-research)* — Conducted extensive experimentation with price prediction models, including conformal prediction and drift monitoring.
-> - **Auto-claude development** *(auto-claude)* — Built autonomous multi-session AI coding tool with squash merging, git rules system, and task management.
-> - **Trading strategies and bots** *(freqtrade_startegies)* — Developed and refined multiple trading strategies with backtesting and optimization.
-> - **Telegram bot infrastructure** *(freqtrade-tg-multibot)* — Built multi-bot Telegram monitoring and control system with authentication and profit tracking.
-> - **Android TTS engine** *(j-tts-android)* — Started the Android TTS project with multiple engine backends and Russian language support.
-> - **MEMU3 mouse emulation** *(MEMU3)* — Initial development of mouse and keyboard emulation with YOLO-based aim assist and USB-HID support.
+> - **Summit foundation and copy trading** *(summit)* — Continued building the Summit trading platform with copy trading follows, wallet-group proposals, and LLM judge system development.
+> - **Firmware development and input driver** *(j-uni-hid)* — Developed firmware versions v9 through v11 with BLE, USB HID, touch, and mouse emulation; built the Windows input filter driver.
+> - **Auto-claude and crypto strategies** *(auto-claude)* — Built autonomous multi-session AI coding tool with squash merging and git rules system; developed multiple crypto trading strategies with backtesting.
+> - **Telegram bots and monitoring apps** *(freqtrade-tg-multibot)* — Maintained Telegram multi-bot monitoring and freqtrade monitor Flutter app with profit tracking and UI improvements.
 
 > **2024**
 >
-> - **Telegram bot development** *(pAssistant)* — Built a Telegram assistant bot with summarization, image deduplication, and multi-target sending capabilities.
-> - **Trading bot monitoring** *(freqtrade_monitor)* — Developed a Flutter-based monitoring app for trading bots with charts, cards, and import-export functionality.
-> - **ChatGPT Telegram bot** *(chatgpt_telegram_net)* — Maintained a .NET-based ChatGPT Telegram bot with updates.
+> - **Early Summit and firmware work** *(summit)* — Began work on the Summit trading platform and early firmware versions for USB HID emulation.
+> - **Telegram bot and assistant projects** *(pAssistant)* — Developed Telegram automation tools including content collection, summarization, and image deduplication.
