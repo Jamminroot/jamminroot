@@ -1,19 +1,14 @@
 {
-  "generatedAt": "2026-12-07",
-  "summary": "Over the past year, I've been deeply engaged in building and refining a SaaS crypto algo trading platform called Summit, which incorporates AI and neural network components. The work spanned the full stack: developing wallet-group management, copy trading mechanics, LLM-based judge systems for quorum and sentiment analysis, and a backtesting configurator. I also invested heavily in the firmware for a custom HID device (j-uni-hid), porting it to new microcontrollers (nRF52840) and adding features like a high-frequency ABCurves renderer and USB/BLE HID support.\n\nAlongside the primary projects, I made significant progress on a Windows kernel-mode input driver (input-driver), adding event-driven listener APIs, integration tests, and per-event blocking capabilities. I also worked on an agentic worker framework (agent-harness) in Rust, implementing peer-to-peer node discovery, speech cascades, and a chat UI with model routing. In the research domain, I conducted an extensive audit and refactoring of a crypto price prediction model (crypto-model-research), unifying evaluation protocols, discarding dead-end approaches, and establishing a frozen benchmark for reproducible comparisons.\n\nOn the mobile side, I developed an Android TTS engine (j-tts-android) with multiple model backends, pitch control, and Russian language support, and an on-device LLM assistant (ozwil-android) with sub-agent delegation, tool routing strategies, and persistent model keep-alive. I also maintained a Windows file-tagging utility (intag2), adding WebP/Matroska metadata writing, DPI-aware UI scaling, and CI pipeline improvements. Other efforts included a browser-in-browser project (sunflower) with container orchestration and anti-fingerprinting measures, a poker CV research project (poker-cv) for hand detection from video, and various smaller tools and configurations.",
+  "generatedAt": "2026-12-14",
+  "summary": "Built the Summit crypto algo trading platform with AI and neural network twists, focusing on LLM judges, copy trading, wallet groups, and backtesting tools. Developed the j-uni-hid firmware for ESP32-S3 HID emulation across multiple versions, including a new nRF52840 port. Created a Windows KMDF input filter driver from scratch with a companion library and integration tests.\n\nOn the secondary front, worked on the JAW agentic worker (Rust) with chat, networking, and node management. Conducted extensive research on crypto price prediction models, building a unified protocol stack and audit catalog. Improved the Intag2 file tagging utility with DPI scaling, format support, and CI fixes. Enhanced the Sunflower browser-in-browser system with identity masking and human input simulation. Integrated multiple TTS engines into an Android app and developed an on-device LLM agent for Android with sub-agent delegation.\n\nAlso built a poker computer vision pipeline, a YOLO labeler tool, and various automation and monitoring projects for Freqtrade. The work spanned systems programming (C, C++, Rust), mobile development (Kotlin), and data science (Python), with a strong emphasis on building from scratch, large refactors, and infrastructure/CI.",
   "periods": [
     {
       "period": "2026 Dec",
       "items": [
         {
-          "title": "nRF52840 port and high-frequency renderer",
+          "title": "nRF52840 port and renderer for HID firmware",
           "repo": "Jamminroot/j-uni-hid",
-          "description": "Ported the HID firmware to nRF52840 (nice!nano) with USB/BLE support, and added a 200 Hz ABCurves Global Renderer for the v14 variant."
-        },
-        {
-          "title": "USB HID streamer and mouse input",
-          "repo": "Jamminroot/MEMU3",
-          "description": "Added a 1 kHz ABCurves Renderer streamer and Raw Input mouse support to the USB-HID subsystem."
+          "description": "Built a new firmware variant (v14) for the ESP32-S3 HID emulation project, porting to nRF52840 and adding a high-frequency renderer."
         }
       ]
     },
@@ -21,14 +16,14 @@
       "period": "2026 Nov",
       "items": [
         {
-          "title": "Summit documentation and CI alignment",
+          "title": "Summit documentation and business model",
           "repo": "Jamminroot/summit",
-          "description": "Wrote Business.md describing the product, audience, and revenue model, and aligned CLAUDE.md with the current CI, ADR, and token layout."
+          "description": "Documented the product, audience, and revenue model for the Summit crypto trading platform."
         },
         {
-          "title": "Agent chat UI and peer networking",
+          "title": "Agentic worker chat and networking",
           "repo": "Jamminroot/agent-harness",
-          "description": "Built a chat window with model picker, threads, and terminal; implemented signed node admission, peer discovery, and speech cascades for the agentic worker framework."
+          "description": "Developed the JAW agentic worker: added a chat window with model picker, improved node networking, and documented performance benchmarks."
         }
       ]
     },
@@ -36,14 +31,9 @@
       "period": "2026 Oct",
       "items": [
         {
-          "title": "Wallet groups and auth session fixes",
+          "title": "Wallet groups, auth, and scanner optimizations",
           "repo": "Jamminroot/summit",
-          "description": "Fixed scheduled wallet-group proposal execution and admin wallet notifications, extended auth session lifetime to 7 days, and optimized scanner lane evaluation."
-        },
-        {
-          "title": "YOLO labeler updates",
-          "repo": "Jamminroot/yolo-labeler",
-          "description": "Added validator, constraint highlighting, and label transparency features to the on-host YOLO labeling tool."
+          "description": "Fixed wallet group proposal execution, improved session persistence, and optimized the market scanner."
         }
       ]
     },
@@ -51,19 +41,24 @@
       "period": "2026 Sep",
       "items": [
         {
-          "title": "LLM judge system and copy trading fixes",
+          "title": "LLM judges, copy trading fixes, and admin tools",
           "repo": "Jamminroot/summit",
-          "description": "Implemented System One judge seats for quorum, sentiment, and wallet-group decisions; added TypeSafe provider type; fixed copy trading floor/cap logic and prediction model window slack."
+          "description": "Reworked the LLM judge system, fixed copy trading logic, improved prediction model loading, and added admin backtesting configurator."
         },
         {
-          "title": "Intag2 metadata writing and UI scaling",
+          "title": "Zoom, DPI scaling, and format support for Intag2",
           "repo": "Jamminroot/intag2",
-          "description": "Added Matroska tag writing for .webm/.mkv, XMP tags for .webp, DPI-aware UI scaling, and user zoom level."
+          "description": "Added zoom level and DPI scaling, extended metadata writing to Matroska and WebM formats, and fixed context menu for audio files."
         },
         {
-          "title": "Sunflower browser orchestration",
+          "title": "Browser farm fixes and identity masking",
           "repo": "Jamminroot/sunflower",
-          "description": "Built font pack mounting, tenant exit probing, anti-fingerprinting measures, and human-input gesture planning for the browser-in-browser project."
+          "description": "Improved the browser-in-browser system: fixed font pack building, proxy password handling, and added keepalive and identity masking."
+        },
+        {
+          "title": "YOLO labeler validation and constraints",
+          "repo": "Jamminroot/yolo-labeler",
+          "description": "Added validation features and constraint highlighting to the YOLO labeler tool."
         }
       ]
     },
@@ -71,19 +66,24 @@
       "period": "2026 Aug",
       "items": [
         {
-          "title": "Rebalance signals and calm-liquidity baskets",
+          "title": "Follow accounts, rebalancing, and wallet groups",
           "repo": "Jamminroot/summit",
-          "description": "Added calm-liquidity basket as a paper-only signal with hourly backtest replay, fixed rebalance floor silencing, and improved wallet-group veto scaling."
+          "description": "Built follow account management, rebalancing with calm-liquidity signals, and wallet group veto logic."
         },
         {
-          "title": "Crypto model research audit and benchmark freeze",
+          "title": "Crypto model research audit and catalog",
           "repo": "Jamminroot/crypto-model-research",
-          "description": "Conducted a full audit fixing six same-class defects, unified evaluation protocol across 11 models, froze benchmark v1, and discarded dead-end approaches like HMM features and conformal gates."
+          "description": "Conducted a comprehensive audit of crypto price prediction models, built a unified protocol stack, and documented research findings."
         },
         {
-          "title": "Intag2 settings persistence and CI fixes",
+          "title": "Intag2 settings and Explorer integration fixes",
           "repo": "Jamminroot/intag2",
-          "description": "Fixed settings persistence, Explorer refresh, and backdrop fallback; collapsed release workflow into a single stage."
+          "description": "Fixed settings persistence, Explorer refresh, and backdrop fallback for the file tagging utility."
+        },
+        {
+          "title": "Human input simulation and deployment",
+          "repo": "Jamminroot/sunflower",
+          "description": "Developed human input simulation, tenant delegation, and deployment improvements for the browser farm."
         }
       ]
     },
@@ -91,139 +91,44 @@
       "period": "2026 Jul",
       "items": [
         {
-          "title": "Intag2 Vorbis comments and uninstall fixes",
+          "title": "Intag2 CI and audio metadata support",
           "repo": "Jamminroot/intag2",
-          "description": "Added Vorbis comment writing for Ogg/Opus files, fixed silent metadata write failures, and removed shell extension from GUI uninstall path."
-        },
-        {
-          "title": "Trading strategy development",
-          "repo": "Jamminroot/freqtrade_startegies",
-          "description": "Developed multiple pack-relative and BTC-relative reversion strategies with forward-test documentation and optimized parameters."
+          "description": "Streamlined CI release workflow, added Vorbis comment writing for audio files, and fixed uninstall and error reporting."
         }
       ]
     },
     {
-      "period": "2026 Jun",
+      "period": "2026",
       "items": [
         {
-          "title": "CV pipeline and profile automation",
-          "repo": "Jamminroot/jamminroot",
-          "description": "Overhauled the CV generation pipeline: added importance tags, split Deeplay into multiple roles, and created project cards with pulse line charts."
-        },
-        {
-          "title": "Jolt scenario engine",
-          "repo": "Jamminroot/jolt",
-          "description": "Built a minimal AutoHotKey alternative with interception support, typed actions, conditions, and stateless themes."
-        }
-      ]
-    },
-    {
-      "period": "2026 May",
-      "items": [
-        {
-          "title": "Input driver event delivery and integration tests",
-          "repo": "Jamminroot/input-driver",
-          "description": "Added JidStartListener/JidStopListener push-style event delivery, integration-test runner covering all documented capabilities, and per-event blocking support."
-        },
-        {
-          "title": "Android TTS engine expansion",
-          "repo": "Jamminroot/j-tts-android",
-          "description": "Integrated multiple TTS model backends (F5-TTS, GPT-SoVITS, Fish-Speech), added pitch control, RuNorm text normalization, and Piper engine via Kotlin G2P."
-        },
-        {
-          "title": "MEMU3 YOLO inference and bow/flick features",
-          "repo": "Jamminroot/MEMU3",
-          "description": "Switched GPU inference from CUDA to DirectML, added closed-loop tracking flick, user-input compensation, and debug overlay window."
-        }
-      ]
-    },
-    {
-      "period": "2026 Apr",
-      "items": [
-        {
-          "title": "Summit wallet-group proposals and auth fixes",
-          "repo": "Jamminroot/summit",
-          "description": "Implemented scheduled wallet-group resize proposals, admin wallet notifications, and fixed auth session persistence across server restarts."
-        },
-        {
-          "title": "j-uni-hid v13 firmware variant",
+          "title": "Firmware versions v12 and v13 for HID emulation",
           "repo": "Jamminroot/j-uni-hid",
-          "description": "Drafted new v13 firmware variant with 8x8 matrix support and PlatformIO build system."
+          "description": "Developed multiple firmware versions (v12, v13) for the ESP32-S3 HID emulation project, adding dual-core support, USB HID, and an 8x8 matrix variant."
         },
         {
-          "title": "Papyrix map and knowledge base apps",
-          "repo": "Jamminroot/papyrix",
-          "description": "Added Map app with region selection and tile viewer, Knowledge Base app with taxonomy browser, and FB2 encoding fixes."
+          "title": "Windows input filter driver",
+          "repo": "Jamminroot/input-driver",
+          "description": "Built a Windows KMDF input filter driver for keyboard and mouse capture/injection, with a companion library and integration test suite."
         },
         {
-          "title": "FlClash XHTTP transport support",
-          "repo": "Jamminroot/FlClash",
-          "description": "Added XHTTP transport support via rebased mihomo and bumped Clash.Meta to re-expose proxy APIs."
-        }
-      ]
-    },
-    {
-      "period": "2026 Mar",
-      "items": [
-        {
-          "title": "Summit LLM judge and provider capabilities",
-          "repo": "Jamminroot/summit",
-          "description": "Added System One judge seat for quorum and wallet-group decisions, provider capability-based seat placement, and TypeSafe provider type."
-        },
-        {
-          "title": "OzWil Android sub-agent architecture",
-          "repo": "Jamminroot/ozwil-android",
-          "description": "Rewrote sub-agent delegation with session-based tool execution, added model routing strategies, and implemented persistent model keep-alive."
-        },
-        {
-          "title": "MEMU3 overlay rewrite and status window",
-          "repo": "Jamminroot/MEMU3",
-          "description": "Rewrote overlay using D3D11+D2D+DComp, added status window with COM disconnect indicator, and fixed autofire pause behavior."
-        },
-        {
-          "title": "Blackboard launcher for Eink readers",
-          "repo": "Jamminroot/blackboard-launcher",
-          "description": "Built a note-centric Android launcher with swipe page navigation, status bar control, and Onyx SDK drawing integration."
-        }
-      ]
-    },
-    {
-      "period": "2026 Feb",
-      "items": [
-        {
-          "title": "Intag2 CI and MS Store publishing",
-          "repo": "Jamminroot/intag2",
-          "description": "Restructured CI pipelines for manual triggering, fixed Partner Center API issues with exponential backoff, and added .pdf extension support."
-        },
-        {
-          "title": "Jaxon code intelligence engine",
-          "repo": "Jamminroot/jaxon",
-          "description": "Added LSP integration, incremental index sync, and expanded framework coverage for DI registration and dead code detection."
-        },
-        {
-          "title": "Neovim dotfiles setup",
-          "repo": "Jamminroot/.dotfiles",
-          "description": "Set up full Neovim IDE configuration with LSP, treesitter, telescope, and pre-commit hooks for secret detection."
-        }
-      ]
-    },
-    {
-      "period": "2026 Jan",
-      "items": [
-        {
-          "title": "Poker CV hand detection pipeline",
+          "title": "Poker CV pipeline",
           "repo": "Jamminroot/poker-cv",
-          "description": "Implemented generator-based recovery, interpreter timeline visualization, and achieved 99% hand detection accuracy with board card and blinds detection."
+          "description": "Developed a computer vision pipeline for online poker platforms, achieving high accuracy in hand and card detection, and action tracking."
         },
         {
-          "title": "n8n TelePilot2 session storage fix",
-          "repo": "Jamminroot/n8n-nodes-telepilot-2",
-          "description": "Moved TDLib session storage to a stable path outside node_modules and bumped version to 0.7.7."
+          "title": "Intag2 metadata and CI improvements",
+          "repo": "Jamminroot/intag2",
+          "description": "Improved metadata writing for Windows Explorer, fixed CI workflows for MS Store publishing, and added PDF support."
         },
         {
-          "title": "Tasker touch event visualization",
-          "repo": "Jamminroot/tasker",
-          "description": "Improved UX with direct launch, completed status, and touch event visualization on sensor charts."
+          "title": "Android TTS engine integration",
+          "repo": "Jamminroot/j-tts-android",
+          "description": "Integrated multiple TTS engines (VITS, Piper, TeraTTS) into an Android app, added pitch control, Russian text normalization, and accent handling."
+        },
+        {
+          "title": "On-device LLM agent for Android",
+          "repo": "Jamminroot/ozwil-android",
+          "description": "Developed an on-device LLM agent for Android with sub-agent delegation, tool routing, and model management."
         }
       ]
     },
@@ -231,54 +136,24 @@
       "period": "2025",
       "items": [
         {
-          "title": "Summit core development",
-          "repo": "Jamminroot/summit",
-          "description": "Built the foundation of the SaaS crypto algo trading platform, including wallet-group management, copy trading, LLM judge systems, and backtesting infrastructure."
-        },
-        {
-          "title": "j-uni-hid firmware evolution",
+          "title": "Firmware v10 and v11 for HID emulation",
           "repo": "Jamminroot/j-uni-hid",
-          "description": "Developed multiple firmware versions (v9-v13) for ESP32-S3 HID devices, adding BLE/USB support, touch input, and performance profiles."
+          "description": "Developed firmware versions v10 and v11 for the ESP32-S3 HID emulation project, adding BLE, USB touch, and performance profiles."
         },
         {
-          "title": "Agent-harness peer-to-peer networking",
-          "repo": "Jamminroot/agent-harness",
-          "description": "Built the agentic worker framework with node discovery, speech cascades, and chat UI; implemented signed node admission and VPN-aware networking."
-        },
-        {
-          "title": "Crypto model research and strategy development",
-          "repo": "Jamminroot/crypto-model-research",
-          "description": "Conducted extensive research on crypto price prediction models, unified evaluation protocols, and developed multiple trading strategies for freqtrade."
-        },
-        {
-          "title": "Telegram bot and monitoring tools",
-          "repo": "Jamminroot/freqtrade-tg-multibot",
-          "description": "Built Telegram-based multi-bot monitoring with daily profit calculations, authentication, and Docker deployment."
-        },
-        {
-          "title": "Auto-claude autonomous coding tool",
+          "title": "Auto-claude squash merge and git rules",
           "repo": "Jamminroot/auto-claude",
-          "description": "Developed an autonomous multi-session AI coding tool with squash merging, git rules system, and task management UI."
-        }
-      ]
-    },
-    {
-      "period": "2024",
-      "items": [
-        {
-          "title": "Early Summit and tooling work",
-          "repo": "Jamminroot/summit",
-          "description": "Initial development of the crypto trading platform, including core trading engine and wallet management."
+          "description": "Added squash merge and git rules system to the autonomous coding assistant."
         },
         {
-          "title": "Telegram bot and assistant projects",
-          "repo": "Jamminroot/pAssistant",
-          "description": "Worked on Telegram automation tools including content summarization, image deduplication, and multi-target message sending."
+          "title": "Freqtrade Telegram multibot",
+          "repo": "Jamminroot/freqtrade-tg-multibot",
+          "description": "Built a Telegram bot for monitoring and controlling multiple Freqtrade instances."
         },
         {
-          "title": "ChatGPT Telegram bot",
-          "repo": "Jamminroot/chatgpt_telegram_net",
-          "description": "Maintained a .NET-based ChatGPT Telegram bot integration."
+          "title": "Freqtrade monitor app",
+          "repo": "Jamminroot/freqtrade_monitor",
+          "description": "Developed a Flutter mobile app for monitoring Freqtrade trading bots."
         }
       ]
     }
